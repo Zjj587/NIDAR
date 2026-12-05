@@ -15,7 +15,8 @@
   <a href="docs/DEMO.md">Demo guide</a> &middot;
   <a href="docs/DATA_ACCESS.md">Data access</a> &middot;
   <a href="docs/MODEL_ZOO.md">Models</a> &middot;
-  <a href="docs/TRAINING.md">Training</a>
+  <a href="docs/TRAINING.md">Training</a> &middot;
+  <a href="applications/behavior_cloning/README.md">Behavior Cloning</a>
 </p>
 
 **Add a synthesized intensity channel to an existing point cloud.** NIDAR
@@ -40,7 +41,8 @@ visual comparisons.
 - [x] nuScenes: official mini download guide, conversion and end-to-end demo.
 - [x] Public STN and full U-Net + DeepLab IRNet weights, with verified checksums.
 - [x] IRNet training: dense-label preparation, training/resume and visual diagnostics.
-- [ ] Behavior Cloning (BC) training/evaluation code and a reproducible application guide.
+- [x] Behavior Cloning (BC) research code: data preparation, BC-RNN training and evaluation.
+- [ ] BC end-to-end reproduction package: validated simulator setup, policy weights and data access.
 - [ ] IRNet improvements: supervision masks, label precision/normalization and quality ablations.
 - [ ] Packaged UE5 and Isaac Sim demos.
 
@@ -153,6 +155,15 @@ See the [training configuration and scope](docs/TRAINING.md#historical-training-
 Raw datasets and STN training are not included. Deployment remains `R + remap`;
 training is not required to run the pretrained demo.
 
+## Behavior Cloning
+
+The [BC research preview](applications/behavior_cloning/README.md) includes
+MuJoCo + visual BC-RNN controls for RGBD, grayscale, pseudo-NIR and an R residual
+adapter, with data preparation, training, evaluation, and rollout video/trace
+exports. STN and IRNet stay frozen; this application uses raw R without LiDAR
+quantile remapping. Full simulator reproduction and BC policy/data downloads
+are pending; see the [setup requirements](applications/behavior_cloning/docs/ENVIRONMENT.md).
+
 ## Supported Workflows
 
 | Workflow | Available functionality |
@@ -163,7 +174,8 @@ training is not required to run the pretrained demo.
 | Static previews and MAE/RMSE/SSIM evaluation | Included |
 | Interactive point-cloud viewing | Optional Open3D dependency |
 | IRNet training | Dense-target preparation, training/resume and per-epoch visual comparisons |
-| STN training and downstream experiment harnesses | Not included |
+| Behavior Cloning | [Research-code preview](applications/behavior_cloning/README.md); full simulator reproduction pending |
+| STN training and packaged UE5/Isaac Sim demos | Not included |
 
 ## Limits
 

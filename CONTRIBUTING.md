@@ -27,6 +27,18 @@ Checkpoint-loader changes also need `test_checkpoint.py` in a supported
 PyTorch environment. Describe checks actually run in the pull request;
 CPU fixtures do not establish full-model inference quality.
 
+For Behavior Cloning changes, also run the module's tests in its dedicated
+environment:
+
+```bash
+cd applications/behavior_cloning
+python -m unittest discover -s tests -v
+```
+
+Record skipped tests and distinguish offline action error from closed-loop
+task success. Keep the BC preview's simulator requirements separate from the
+point-cloud inference environment.
+
 Keep large weights and raw datasets outside Git. Use the documented artifact
 channels, retain attribution for reused components, and remove credentials
 from public issue logs.

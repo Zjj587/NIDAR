@@ -11,6 +11,15 @@ Copyright (c) 2019 Tiancheng Zhi. The original
 [MIT license](LICENSES/CS_STEREO_MIT.txt) is included with the source package.
 Preserve this notice and the MIT text when redistributing that component.
 
+## Behavior Cloning Dependencies
+
+The [BC research preview](applications/behavior_cloning/README.md) uses a custom
+visual BC-RNN and the robomimic/robosuite environment interfaces. MuJoCo,
+mujoco-py, simulator assets, demonstration datasets and BC policy checkpoints
+are not bundled. The source license does not replace their respective terms.
+See the module's [notice](applications/behavior_cloning/NOTICE) and
+[environment requirements](applications/behavior_cloning/docs/ENVIRONMENT.md).
+
 ## Models And Data
 
 Model and calibration distribution terms are documented separately in the

@@ -1,0 +1,14 @@
+NIDAR Behavior Cloning Research-Code Preview
+Copyright 2026 NIDAR contributors
+
+This package organizes the team's retained visual BC-RNN, FiLM, residual
+adapter, preprocessing, scene-control and metric routines. The source file
+digests and retained symbols are recorded in SOURCE_PROVENANCE.json. Portable
+command-line interfaces and tests were added during release preparation.
+
+The code license does not relicense third-party assets or dependencies.
+PyTorch, NumPy, OpenCV, Matplotlib, h5py and PyYAML are external dependencies.
+The legacy simulation adapter uses robomimic, robosuite and mujoco-py/MuJoCo.
+Their implementations, assets and license terms remain upstream; they are not
+included in this source package. STN/IRNet weights and any demonstration data
+are distributed separately under their applicable terms.

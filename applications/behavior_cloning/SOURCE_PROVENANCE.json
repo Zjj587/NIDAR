@@ -1,0 +1,82 @@
+{
+  "description": "Team-retained research source symbols; launchers, absolute paths and experiment deadlines excluded.",
+  "sources": [
+    {
+      "source": "evidence/dependencies/backbone.py",
+      "sha256": "c7c6db07be6f09c3d6b7bfd0ac2ea032174eea89bcff2e7acb1b6797805a5ec7",
+      "retained_symbols": [
+        "BCRNN"
+      ]
+    },
+    {
+      "source": "evidence/runs/original/experiment/model.py",
+      "sha256": "31b649780bab3557e821e12ee87d7906783431d58d6a5352e416f3fedbbc33ef",
+      "retained_symbols": [
+        "ModulatedBCRNN"
+      ]
+    },
+    {
+      "source": "evidence/runs/residual/experiment/model.py",
+      "sha256": "d3d66dbee024fa58797f772c1715d10cd47e3c8fa634e3dbc8bb1fa029e47447",
+      "retained_symbols": [
+        "RResidualBCRNN"
+      ]
+    },
+    {
+      "source": "evidence/dependencies/frozen_common.py",
+      "sha256": "a92119eff2facad4540b8e11cb3afb1a777802d9e5ca3a1cd547025c3e7732f1",
+      "retained_symbols": [
+        "feature_bank"
+      ]
+    },
+    {
+      "source": "evidence/runs/original/experiment/features.py",
+      "sha256": "b0ad28af29478d0f4ae2f301d9b80c237e70c8211a5340aaa0ebfc9d161db944",
+      "retained_symbols": [
+        "low_frequency",
+        "select_inputs"
+      ]
+    },
+    {
+      "source": "evidence/dependencies/scene.py",
+      "sha256": "5d3666c30ac3a7218e73ad6caa6ddf0bb8dc0f6e63721e6e4ad0fbf05954b068",
+      "retained_symbols": [
+        "CAMS",
+        "SIZE",
+        "TARGET_NAME",
+        "BASE_LIGHT",
+        "SOURCE_RADIUS",
+        "SOURCE_Z_OFFSET",
+        "MATERIALS",
+        "COUNTS",
+        "OFFSETS",
+        "create_env",
+        "add_distractors",
+        "extended_state",
+        "body_projection",
+        "render_sample",
+        "source_position",
+        "native_lights",
+        "apply_condition"
+      ]
+    },
+    {
+      "source": "evidence/dependencies/runtime.py",
+      "sha256": "2e841561a797d49c237bfc1e88f43d5c32e8fd2292a8bb16af8bce0f31e7159a",
+      "retained_symbols": [
+        "reset_scene",
+        "frame",
+        "visibility_check"
+      ]
+    },
+    {
+      "source": "evidence/dependencies/official_metrics.py",
+      "sha256": "e38557be8cdf348b09bbb2debc9f6fef68da9df2c8bb9f5c150b5a558b75c774",
+      "retained_symbols": [
+        "official_height_success",
+        "trajectory_metrics",
+        "summarize"
+      ]
+    }
+  ]
+}

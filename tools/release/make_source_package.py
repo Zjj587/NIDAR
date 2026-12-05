@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Create a lightweight NIDAR source-release folder.
 
-By default this creates the public inference, data-conversion and IRNet training
-package, not the full development tree. Unreleased training variants, ROS,
-benchmarks and additional routes are not included.
+By default this creates the public inference, data-conversion, IRNet training
+and BC research-preview package, not the full development tree. Unreleased
+training variants, ROS and internal benchmark runs are not included.
 """
 
 from __future__ import annotations
@@ -94,6 +94,35 @@ PUBLIC_WAYMO_INCLUDE = (
     "training/config_sparse.yaml",
     "training/sources.example.yaml",
     "training/sources.legacy.example.yaml",
+    "applications/behavior_cloning/.gitignore",
+    "applications/behavior_cloning/LICENSE",
+    "applications/behavior_cloning/NOTICE",
+    "applications/behavior_cloning/README.md",
+    "applications/behavior_cloning/requirements.txt",
+    "applications/behavior_cloning/SOURCE_PROVENANCE.json",
+    "applications/behavior_cloning/policy_weights.json",
+    "applications/behavior_cloning/historical_protocol.json",
+    "applications/behavior_cloning/configs/splits.example.json",
+    "applications/behavior_cloning/docs/DATA.md",
+    "applications/behavior_cloning/docs/ENVIRONMENT.md",
+    "applications/behavior_cloning/tests/test_core.py",
+    "applications/behavior_cloning/tests/test_modern.py",
+    "applications/behavior_cloning/nidar_bc/__init__.py",
+    "applications/behavior_cloning/nidar_bc/collect.py",
+    "applications/behavior_cloning/nidar_bc/common.py",
+    "applications/behavior_cloning/nidar_bc/data.py",
+    "applications/behavior_cloning/nidar_bc/diagnostics.py",
+    "applications/behavior_cloning/nidar_bc/evaluate.py",
+    "applications/behavior_cloning/nidar_bc/features.py",
+    "applications/behavior_cloning/nidar_bc/frontend.py",
+    "applications/behavior_cloning/nidar_bc/import_bank.py",
+    "applications/behavior_cloning/nidar_bc/import_weights.py",
+    "applications/behavior_cloning/nidar_bc/metrics.py",
+    "applications/behavior_cloning/nidar_bc/models.py",
+    "applications/behavior_cloning/nidar_bc/prepare.py",
+    "applications/behavior_cloning/nidar_bc/rollout.py",
+    "applications/behavior_cloning/nidar_bc/scene.py",
+    "applications/behavior_cloning/nidar_bc/train.py",
     "tools/data_export/common.py",
     "tools/data_export/prepare_waymo.py",
     "tools/data_export/prepare_nuscenes.py",

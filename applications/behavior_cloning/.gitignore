@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.venv/
+data/
+runs/
+outputs/
+weights/
+*.pt
+*.pth
+*.hdf5
+*.h5
+*.npz

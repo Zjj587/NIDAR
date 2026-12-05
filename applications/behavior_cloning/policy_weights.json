@@ -1,0 +1,90 @@
+{
+  "format": "nidar-bc-legacy-catalog-v1",
+  "hosted": false,
+  "checkpoints": [
+    {
+      "file": "A_seed0.pt",
+      "method": "film_rgbd",
+      "seed": 0,
+      "bytes": 8750433,
+      "sha256": "f31ab1dcaa7c9c0f84a4e51b99aa3abc6fdadb045a25c64470116a1fa578a862"
+    },
+    {
+      "file": "A_seed1.pt",
+      "method": "film_rgbd",
+      "seed": 1,
+      "bytes": 8750433,
+      "sha256": "4ba9679c3e1827c714c731d75d998db315c0dec454ae451a3bf066d4fd41c7dd"
+    },
+    {
+      "file": "A_seed2.pt",
+      "method": "film_rgbd",
+      "seed": 2,
+      "bytes": 8750433,
+      "sha256": "069576839da301ff3eb2b0e7b6f07e5d63aecdce7eb5a36245840bcc67cf2210"
+    },
+    {
+      "file": "B_seed0.pt",
+      "method": "film_nir",
+      "seed": 0,
+      "bytes": 8750433,
+      "sha256": "fb6b624e3a962af8046a39dbacfa9cbb4fd82bfab0e7eb1d3bd3bbe8a63cfc90"
+    },
+    {
+      "file": "B_seed1.pt",
+      "method": "film_nir",
+      "seed": 1,
+      "bytes": 8750433,
+      "sha256": "a88a68cfba5797b7ce79903976b83ba18fdd76eb244e8066c9b586b149101d37"
+    },
+    {
+      "file": "B_seed2.pt",
+      "method": "film_nir",
+      "seed": 2,
+      "bytes": 8750433,
+      "sha256": "4c6ba9f2a12f253b00693852b664ab366caae223b500b9ed158b7c984924b3df"
+    },
+    {
+      "file": "C_seed0.pt",
+      "method": "film_r_residual",
+      "seed": 0,
+      "bytes": 8817467,
+      "sha256": "9c9f18c9fcd8849dc3807b36a490a56a4607ac0f5b27bd8fca5ebd8bf44c4c9e"
+    },
+    {
+      "file": "C_seed1.pt",
+      "method": "film_r_residual",
+      "seed": 1,
+      "bytes": 8817467,
+      "sha256": "af6348435809817b57b803efe63720c0d56344827a9de22e312d99c0ca8ee236"
+    },
+    {
+      "file": "C_seed2.pt",
+      "method": "film_r_residual",
+      "seed": 2,
+      "bytes": 8817467,
+      "sha256": "c77f6d0f55e8b1d3b9b47f6a04eec43cafa0d90c99b6b78420c4caabfea74b18"
+    },
+    {
+      "file": "G_seed0.pt",
+      "method": "film_rgbd_gray",
+      "seed": 0,
+      "bytes": 8750497,
+      "sha256": "c98fcf20ea2c17f00179e3beb27f8ccd81bf0a36514e4cc005bd89aec9fa6c07"
+    },
+    {
+      "file": "G_seed1.pt",
+      "method": "film_rgbd_gray",
+      "seed": 1,
+      "bytes": 8750497,
+      "sha256": "6feeaba7f5ffaa1cbf7d87e499e23c6858d31aab7b670849d2d9d13488487066"
+    },
+    {
+      "file": "G_seed2.pt",
+      "method": "film_rgbd_gray",
+      "seed": 2,
+      "bytes": 8750497,
+      "sha256": "6acab756f95685dd1c60d2ac3060bbc28d552daa0d51919fcd436ee1bea6a475"
+    }
+  ]
+}

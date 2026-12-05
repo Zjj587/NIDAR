@@ -18,6 +18,8 @@ spec.loader.exec_module(package)
 class ReleaseDocumentationTests(unittest.TestCase):
     def setUp(self):
         self.documents = sorted(ROOT.glob("*.md")) + sorted((ROOT / "docs").rglob("*.md"))
+        bc = ROOT / "applications/behavior_cloning"
+        self.documents += [bc / "README.md"] + sorted((bc / "docs").glob("*.md"))
 
     def test_public_docs_have_no_private_artifact_paths(self):
         private_path = re.compile(r"/(?:media|home\d?)/[^\s`]+")
@@ -124,13 +126,40 @@ class ReleaseDocumentationTests(unittest.TestCase):
         self.assertIn("git clone --branch v0.1.0", release)
         for label in ("Waymo:", "nuScenes:", "Public STN", "IRNet training:"):
             self.assertIn("- [x] " + label, readme)
-        for label in ("Behavior Cloning (BC) training/evaluation code", "IRNet improvements:", "Packaged UE5"):
+        self.assertIn("- [x] Behavior Cloning (BC) research code:", readme)
+        for label in ("BC end-to-end reproduction package:", "IRNet improvements:", "Packaged UE5"):
             self.assertIn("- [ ] " + label, readme)
         self.assertNotIn("Frozen baseline:", readme)
         self.assertNotIn("Unchecked items are planned work", readme)
         self.assertIn("research demonstrations, not packaged workflows", release)
         self.assertIn("No improvement in R", release)
         self.assertIn("1390055c2c564d3276f29cc513b3ef3cdc355e40", release)
+
+    def test_bc_preview_is_explicit_portable_and_packaged(self):
+        root = ROOT / "applications/behavior_cloning"
+        readme = (root / "README.md").read_text()
+        self.assertIn("end-to-end verified simulator package is pending", readme)
+        self.assertIn("not BC policy checkpoints", readme)
+        self.assertIn("cd applications/behavior_cloning", readme)
+        self.assertEqual(readme.count("--nidar-root ../.. --weights-root ../../weights"), 2)
+        self.assertIn("first", readme)
+        self.assertIn("--full-horizon", readme)
+        sources = [root / name for name in (".gitignore", "LICENSE", "NOTICE", "README.md",
+                   "requirements.txt", "SOURCE_PROVENANCE.json", "policy_weights.json",
+                   "historical_protocol.json")]
+        for folder, pattern in (("nidar_bc", "*.py"), ("tests", "test_*.py"),
+                                ("docs", "*.md"), ("configs", "*.json")):
+            sources += list((root / folder).glob(pattern))
+        for path in sources:
+            self.assertTrue(path.is_file())
+            self.assertTrue(package.should_copy(path.relative_to(ROOT), False), str(path))
+            self.assertIsNone(re.search(r"/(?:media|home\d?)/", path.read_text()))
+        for name in ("private_config.json", "data/demo.npz", "weights/best.pt",
+                     "runs/status.json", "logs/COMMAND_LOG.md", "vendor/mujoco.so"):
+            self.assertFalse(package.should_copy(Path("applications/behavior_cloning") / name, False))
+        environment = (root / "docs/ENVIRONMENT.md").read_text()
+        self.assertIn("not a fully reconstructed simulator", environment)
+        self.assertIn("not assumed to support", environment)
 
     def test_training_example_matches_download_guide(self):
         guide = (ROOT / "docs/TRAINING.md").read_text()
