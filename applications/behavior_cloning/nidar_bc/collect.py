@@ -61,7 +61,7 @@ def collect(args):
                                         file=file.name, frames=len(actions), sha256=sha(file)))
                     write_json(output / "progress.json", dict(completed=len(records), total=len(ids)))
         finally:
-            env.close()
+            scene.close_env(env)
     write_json(output / "episodes.json", dict(alignment="obs[t] -> action[t]",
         source_sha256=sha(args.source), scene="lift_c4_nominal", episodes=records))
 

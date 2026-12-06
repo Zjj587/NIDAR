@@ -2,9 +2,10 @@
 import copy
 import json
 from pathlib import Path
+from types import SimpleNamespace
 import tempfile
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 import cv2
 import numpy as np
@@ -25,6 +26,17 @@ torch.set_num_threads(1)
 
 
 class CoreTests(unittest.TestCase):
+    def test_close_legacy_and_direct_environments(self):
+        inner = SimpleNamespace(close=Mock())
+        scene.close_env(SimpleNamespace(env=inner))
+        inner.close.assert_called_once_with()
+        wrapper = SimpleNamespace(close=Mock(), env=inner)
+        scene.close_env(wrapper)
+        wrapper.close.assert_called_once_with()
+        inner.close.assert_called_once_with()
+        with self.assertRaises(TypeError):
+            scene.close_env(SimpleNamespace())
+
     def bank(self, steps=3):
         return np.random.RandomState(8).randint(0, 256, (steps, 10, 128, 128)).astype(np.uint8)
 

@@ -1,12 +1,13 @@
 # NIDAR for Behavior Cloning
 
-Research-code preview for **MuJoCo + visual BC-RNN**, with RGBD, grayscale,
+Research workflow for **MuJoCo + visual BC-RNN**, with RGBD, grayscale,
 pseudo-NIR and raw-reflectance controls. The policy is a CNN-GRU model, not ACT
 or a language-conditioned VLA. STN and IRNet are frozen throughout BC training.
 
-The source is available; an end-to-end verified simulator package is pending.
-The portable training tools and legacy simulator adapter have separate
-dependencies; see [environment requirements](docs/ENVIRONMENT.md).
+Training code, pretrained policies and official-data download commands are
+available. The portable training tools and legacy simulator have separate
+dependencies; follow the [pinned simulator setup](docs/SIMULATOR.md) before
+collecting demonstrations or running closed-loop policies.
 
 ## Methods
 
@@ -52,14 +53,57 @@ NIDAR/weights/
   irnet/epoch_010.pth
 ```
 
-These are frontend weights, **not BC policy checkpoints**. The twelve retained
-BC policies are indexed by SHA-256 in `policy_weights.json` but are not bundled
-or hosted by this preview. Training and inference refuse existing output
-directories; use a fresh run directory for each command.
+These are frontend weights, **not BC policy checkpoints**. The twelve portable
+BC policies are [hosted separately on Hugging Face](https://huggingface.co/zhangjunjie587/NIDAR/tree/main/bc/lift_c4_v1).
+`policy_downloads.json` pins their revision, sizes and SHA-256 values.
+Training and inference refuse existing output directories; use a fresh run
+directory for each command.
+
+## Pretrained Robot Demo
+
+After the simulator and frontend setup above, download the source dataset and
+the R-adapter policy, then run a known example without training:
+
+```bash
+python -m nidar_bc.download_data --output data/lift_low_dim.hdf5
+python -m nidar_bc.download_policies --weights-root weights/bc
+python -m nidar_bc.rollout --source data/lift_low_dim.hdf5 \
+  --checkpoint weights/bc/film_r_residual/seed_0.pt --demos demo_146 \
+  --nidar-root ../.. --weights-root ../../weights --device cpu \
+  --allow-development --output runs/pretrained_demo
+```
+
+Open `runs/pretrained_demo/demo_146.mp4`: the left view shows the robot, and
+the right views show its RGB, depth, pseudo-NIR and low-frequency R inputs.
+The directory also contains the action/state trace and success/stopping metadata.
+This known example is a demonstration, not an independent benchmark.
+Use `--device cuda` with a compatible CUDA PyTorch build for faster inference.
+
+To download all matched controls and seeds:
+
+```bash
+python -m nidar_bc.download_policies --weights-root weights/bc \
+  --methods film_rgbd film_rgbd_gray film_nir film_r_residual --seeds 0 1 2
+```
+
+`--check-only` verifies local policy files without downloading. The downloaded
+policies already use the portable format; do not run `import_weights` on them.
 
 ## Data To Policy
 
 ### 1. Prepare aligned demonstrations
+
+Download the original Lift PH low-dimensional demonstrations from the official
+provider. This command verifies the exact historical file by size and SHA-256;
+it reuses a matching file and never overwrites a different one.
+
+```bash
+python -m nidar_bc.download_data --output data/lift_low_dim.hdf5
+```
+
+The dataset is downloaded upstream, not redistributed in this repository.
+Use the legacy dataset and simulator pair described in [DATA.md](docs/DATA.md);
+the newer robosuite-converted datasets are not interchangeable with these weights.
 
 The backend-specific option replays actions from a compatible legacy Lift HDF5,
 adds four distractors, and records the wrist RGBD image **before** each action.
@@ -115,7 +159,7 @@ Checkpoints are selected by validation action MSE, never rollout success.
 
 Each run writes `best.pt`, `last.pt`, `history.json`, `loss_curve.png`,
 `config.json` and `status.json`. `last.pt` is a saved endpoint; a resume command
-is not implemented in this preview. Fresh training is not a claim of exact
+is not implemented. Fresh training is not a claim of exact
 reproduction of historical scores or checkpoint bytes.
 
 ### 4. Evaluate actions offline

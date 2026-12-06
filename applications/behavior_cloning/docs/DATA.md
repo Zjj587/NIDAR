@@ -1,5 +1,25 @@
 # Data And Checkpoint Contract
 
+## Official Source Dataset
+
+The retained policies use the original **robomimic Lift PH low-dimensional**
+dataset (200 demonstrations). Download it directly from its provider:
+
+```bash
+python -m nidar_bc.download_data --output data/lift_low_dim.hdf5
+python -m nidar_bc.download_data --output data/lift_low_dim.hdf5 --check-only
+```
+
+- Source: [official legacy dataset guide](https://robomimic.github.io/docs/v0.2/datasets/robomimic_v0.1.html).
+- File size: 18,548,952 bytes.
+- SHA-256: `18106c8c072020672fecdd2a9ffbfe7dc656823cb877f972ade7fad34d2a5b74`.
+
+The provider's current default datasets target newer robosuite releases. Do not
+substitute a converted dataset for this file: simulator XML, flattened states
+and controller behavior must match the legacy runtime. The downloader fails
+closed on a changed response, and removes its incomplete temporary download.
+The upstream data terms apply; this repository does not rehost the dataset.
+
 ## Raw Episodes
 
 Each NPZ contains:
@@ -74,7 +94,9 @@ to unrestricted pickle loading. Converted legacy policies are intended for
 inference; training a new R adapter requires a parent produced on the exact same
 portable bank, with a matching manifest hash.
 
-The source HDF5, feature cache and BC weights are **not distributed** by this
-preview. `policy_weights.json` is a checksum inventory, not a download link.
-Obtain data under its upstream terms; re-collecting arbitrary examples is not
-an exact reconstruction of the retained training set.
+The source HDF5 and feature cache are not rehosted here. Obtain the HDF5 under
+its upstream terms with `download_data`. Portable BC policies are available
+through `download_policies` and its pinned `policy_downloads.json` catalog.
+`policy_weights.json` remains the original-file inventory for legacy conversion.
+Re-collecting arbitrary examples is not an exact reconstruction of the retained
+training set.

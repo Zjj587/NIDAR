@@ -36,7 +36,7 @@ python -m unittest discover -s tests -v
 ```
 
 Record skipped tests and distinguish offline action error from closed-loop
-task success. Keep the BC preview's simulator requirements separate from the
+task success. Keep the BC simulator requirements separate from the
 point-cloud inference environment.
 
 Keep large weights and raw datasets outside Git. Use the documented artifact

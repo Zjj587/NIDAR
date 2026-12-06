@@ -151,12 +151,14 @@ def run(args):
                 result.update(demo=demo, method=payload["method"], seed=payload["seed"], condition="nominal",
                     stop_reason=stop, requested_horizon=400, full_horizon_requested=args.full_horizon,
                     terminal_success=success[-1], video=video.name, trace=trace.name,
+                    video_sha256=sha(video), trace_sha256=sha(trace),
                     checkpoint_sha256=checkpoint_hash, source_sha256=source_hash,
-                    development_replay=demo in development, video_frames=video_frames, control_hz=20)
+                    development_replay=bool(args.allow_development or demo in development),
+                    video_frames=video_frames, control_hz=20)
                 results.append(result)
                 write_json(out / "episodes.json", results)
         finally:
-            env.close()
+            scene.close_env(env)
     write_json(out / "summary.json", dict(episodes=len(results), successes=sum(r["success"] for r in results),
         terminal_successes=sum(r["terminal_success"] for r in results),
         stopping="full_horizon_or_environment_done" if args.full_horizon else "first_success_or_done",

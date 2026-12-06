@@ -127,7 +127,8 @@ class ReleaseDocumentationTests(unittest.TestCase):
         for label in ("Waymo:", "nuScenes:", "Public STN", "IRNet training:"):
             self.assertIn("- [x] " + label, readme)
         self.assertIn("- [x] Behavior Cloning (BC) research code:", readme)
-        for label in ("BC end-to-end reproduction package:", "IRNet improvements:", "Packaged UE5"):
+        self.assertIn("- [x] BC reproduction workflow:", readme)
+        for label in ("IRNet improvements:", "Packaged UE5"):
             self.assertIn("- [ ] " + label, readme)
         self.assertNotIn("Frozen baseline:", readme)
         self.assertNotIn("Unchecked items are planned work", readme)
@@ -138,14 +139,15 @@ class ReleaseDocumentationTests(unittest.TestCase):
     def test_bc_preview_is_explicit_portable_and_packaged(self):
         root = ROOT / "applications/behavior_cloning"
         readme = (root / "README.md").read_text()
-        self.assertIn("end-to-end verified simulator package is pending", readme)
+        self.assertIn("policy_downloads.json", readme)
+        self.assertIn("Pretrained Robot Demo", readme)
         self.assertIn("not BC policy checkpoints", readme)
         self.assertIn("cd applications/behavior_cloning", readme)
-        self.assertEqual(readme.count("--nidar-root ../.. --weights-root ../../weights"), 2)
+        self.assertEqual(readme.count("--nidar-root ../.. --weights-root ../../weights"), 3)
         self.assertIn("first", readme)
         self.assertIn("--full-horizon", readme)
         sources = [root / name for name in (".gitignore", "LICENSE", "NOTICE", "README.md",
-                   "requirements.txt", "SOURCE_PROVENANCE.json", "policy_weights.json",
+                   "requirements.txt", "requirements-simulator.txt", "SOURCE_PROVENANCE.json", "policy_weights.json", "policy_downloads.json",
                    "historical_protocol.json")]
         for folder, pattern in (("nidar_bc", "*.py"), ("tests", "test_*.py"),
                                 ("docs", "*.md"), ("configs", "*.json")):
@@ -158,7 +160,7 @@ class ReleaseDocumentationTests(unittest.TestCase):
                      "runs/status.json", "logs/COMMAND_LOG.md", "vendor/mujoco.so"):
             self.assertFalse(package.should_copy(Path("applications/behavior_cloning") / name, False))
         environment = (root / "docs/ENVIRONMENT.md").read_text()
-        self.assertIn("not a fully reconstructed simulator", environment)
+        self.assertIn("separate pinned setup guide", environment)
         self.assertIn("not assumed to support", environment)
 
     def test_training_example_matches_download_guide(self):

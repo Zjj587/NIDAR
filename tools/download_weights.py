@@ -39,7 +39,9 @@ ARTIFACTS = (
 
 
 def artifact_url(artifact):
-    return f"https://huggingface.co/{REPO_ID}/resolve/{REVISION}/{artifact['filename']}"
+    repo = artifact.get("repo_id", REPO_ID)
+    revision = artifact.get("revision", REVISION)
+    return f"https://huggingface.co/{repo}/resolve/{revision}/{artifact['filename']}"
 
 
 def file_digest(path):

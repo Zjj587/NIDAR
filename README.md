@@ -42,7 +42,7 @@ visual comparisons.
 - [x] Public STN and full U-Net + DeepLab IRNet weights, with verified checksums.
 - [x] IRNet training: dense-label preparation, training/resume and visual diagnostics.
 - [x] Behavior Cloning (BC) research code: data preparation, BC-RNN training and evaluation.
-- [ ] BC end-to-end reproduction package: validated simulator setup, policy weights and data access.
+- [x] BC reproduction workflow: pinned simulator setup, downloadable policies and official data access.
 - [ ] IRNet improvements: supervision masks, label precision/normalization and quality ablations.
 - [ ] Packaged UE5 and Isaac Sim demos.
 
@@ -157,12 +157,13 @@ training is not required to run the pretrained demo.
 
 ## Behavior Cloning
 
-The [BC research preview](applications/behavior_cloning/README.md) includes
+The [BC workflow](applications/behavior_cloning/README.md) includes
 MuJoCo + visual BC-RNN controls for RGBD, grayscale, pseudo-NIR and an R residual
 adapter, with data preparation, training, evaluation, and rollout video/trace
 exports. STN and IRNet stay frozen; this application uses raw R without LiDAR
-quantile remapping. Full simulator reproduction and BC policy/data downloads
-are pending; see the [setup requirements](applications/behavior_cloning/docs/ENVIRONMENT.md).
+quantile remapping. Download the [trained policies](https://huggingface.co/zhangjunjie587/NIDAR/tree/main/bc/lift_c4_v1)
+and follow the [legacy simulator setup](applications/behavior_cloning/docs/SIMULATOR.md).
+Demonstrations are obtained from the official robomimic provider.
 
 ## Supported Workflows
 
@@ -174,7 +175,7 @@ are pending; see the [setup requirements](applications/behavior_cloning/docs/ENV
 | Static previews and MAE/RMSE/SSIM evaluation | Included |
 | Interactive point-cloud viewing | Optional Open3D dependency |
 | IRNet training | Dense-target preparation, training/resume and per-epoch visual comparisons |
-| Behavior Cloning | [Research-code preview](applications/behavior_cloning/README.md); full simulator reproduction pending |
+| Behavior Cloning | [Training and rollout workflow](applications/behavior_cloning/README.md), policy downloads, simulator setup and videos/traces |
 | STN training and packaged UE5/Isaac Sim demos | Not included |
 
 ## Limits

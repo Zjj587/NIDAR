@@ -2,7 +2,7 @@
 """Create a lightweight NIDAR source-release folder.
 
 By default this creates the public inference, data-conversion, IRNet training
-and BC research-preview package, not the full development tree. Unreleased
+and BC reproduction workflow, not the full development tree. Unreleased
 training variants, ROS and internal benchmark runs are not included.
 """
 
@@ -99,24 +99,34 @@ PUBLIC_WAYMO_INCLUDE = (
     "applications/behavior_cloning/NOTICE",
     "applications/behavior_cloning/README.md",
     "applications/behavior_cloning/requirements.txt",
+    "applications/behavior_cloning/requirements-simulator.txt",
     "applications/behavior_cloning/SOURCE_PROVENANCE.json",
     "applications/behavior_cloning/policy_weights.json",
+    "applications/behavior_cloning/policy_downloads.json",
     "applications/behavior_cloning/historical_protocol.json",
     "applications/behavior_cloning/configs/splits.example.json",
     "applications/behavior_cloning/docs/DATA.md",
     "applications/behavior_cloning/docs/ENVIRONMENT.md",
+    "applications/behavior_cloning/docs/SIMULATOR.md",
     "applications/behavior_cloning/tests/test_core.py",
+    "applications/behavior_cloning/tests/test_download_data.py",
+    "applications/behavior_cloning/tests/test_download_policies.py",
+    "applications/behavior_cloning/tests/test_legacy_compat.py",
+    "applications/behavior_cloning/tests/test_rollout_contract.py",
     "applications/behavior_cloning/tests/test_modern.py",
     "applications/behavior_cloning/nidar_bc/__init__.py",
     "applications/behavior_cloning/nidar_bc/collect.py",
     "applications/behavior_cloning/nidar_bc/common.py",
     "applications/behavior_cloning/nidar_bc/data.py",
+    "applications/behavior_cloning/nidar_bc/download_data.py",
+    "applications/behavior_cloning/nidar_bc/download_policies.py",
     "applications/behavior_cloning/nidar_bc/diagnostics.py",
     "applications/behavior_cloning/nidar_bc/evaluate.py",
     "applications/behavior_cloning/nidar_bc/features.py",
     "applications/behavior_cloning/nidar_bc/frontend.py",
     "applications/behavior_cloning/nidar_bc/import_bank.py",
     "applications/behavior_cloning/nidar_bc/import_weights.py",
+    "applications/behavior_cloning/nidar_bc/legacy_compat.py",
     "applications/behavior_cloning/nidar_bc/metrics.py",
     "applications/behavior_cloning/nidar_bc/models.py",
     "applications/behavior_cloning/nidar_bc/prepare.py",

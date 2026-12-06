@@ -19,12 +19,17 @@ and robomimic 0.1.0, with Python 3.10 and PyTorch 2.8.0. The last three simulato
 packages were local editable/vendor installations. Version labels alone do
 not prove that an unmodified upstream installation is equivalent.
 
-Consequently, `requirements.txt` installs policy/preprocessing dependencies,
-not a fully reconstructed simulator. A modern `mujoco` or current robosuite
+`requirements.txt` installs policy/preprocessing dependencies, not the simulator.
+The simulator has a separate pinned setup guide. A modern `mujoco` or current robosuite
 installation is not assumed to support the old XML, state ordering, camera and
 controller interfaces. Do not silently substitute one and reuse historical
-success rates. Simulator binaries, keys, assets and patched vendor trees are
-not bundled in this preview.
+success rates. Simulator sources, binaries, keys and assets are obtained
+upstream rather than bundled in this repository; compatibility patches are
+applied locally by the explicit setup command.
+
+For pinned source commits, acquisition commands and the Python/NVIDIA
+compatibility fixes, follow [Legacy Lift Simulator](SIMULATOR.md). Policies can run on
+CPU while the headless renderer uses EGL; these are separate requirements.
 
 Before accepting a backend:
 

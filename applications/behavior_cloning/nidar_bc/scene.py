@@ -65,6 +65,16 @@ def create_env(handle):
     return env_utils.create_env_from_metadata(meta, render=False, render_offscreen=True, use_image_obs=False)
 
 
+def close_env(env):
+    """robomimic 0.1 wraps robosuite but does not expose its close method."""
+    close = getattr(env, "close", None)
+    if not callable(close):
+        close = getattr(getattr(env, "env", None), "close", None)
+    if not callable(close):
+        raise TypeError("Simulator does not expose a supported close method")
+    close()
+
+
 def add_distractors(xml: str, names: list[str]) -> str:
     material_xml = []
     for name in names:
