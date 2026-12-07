@@ -55,6 +55,7 @@ quality or BC success is claimed from identifying these issues alone.
 
 ## Next Work
 
-The [public progress list](../README.md#release-progress) distinguishes available
-workflows from planned BC packaging, IRNet improvements and simulator demos.
+The [public progress list](../README.md#release-progress) tracks later BC and
+simulator-adapter releases alongside planned IRNet improvements and packaged
+simulator demos. These later additions are not part of the frozen tag.
 The tag will not be moved to substitute later weights or behavior.

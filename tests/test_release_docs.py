@@ -128,6 +128,7 @@ class ReleaseDocumentationTests(unittest.TestCase):
             self.assertIn("- [x] " + label, readme)
         self.assertIn("- [x] Behavior Cloning (BC) research code:", readme)
         self.assertIn("- [x] BC reproduction workflow:", readme)
+        self.assertIn("- [x] Simulator adapters:", readme)
         for label in ("IRNet improvements:", "Packaged UE5"):
             self.assertIn("- [ ] " + label, readme)
         self.assertNotIn("Frozen baseline:", readme)
@@ -162,6 +163,24 @@ class ReleaseDocumentationTests(unittest.TestCase):
         environment = (root / "docs/ENVIRONMENT.md").read_text()
         self.assertIn("separate pinned setup guide", environment)
         self.assertIn("not assumed to support", environment)
+
+    def test_simulator_preview_is_explicit_and_packaged(self):
+        root = ROOT / "applications/simulators"
+        readme = (root / "README.md").read_text()
+        self.assertIn("source preview", readme)
+        self.assertIn("not an RTX driver", readme)
+        self.assertIn("not arbitrary Unreal projects", readme)
+        self.assertIn("--signal r --remap waymo", readme)
+        self.assertIn("not GT-error", readme)
+        sources = [root / name for name in (".gitignore", "README.md", "NOTICE", "SOURCE_PROVENANCE.json")]
+        for folder, pattern in (("nidar_sim", "*.py"), ("tests", "test_*.py"), ("docs", "*.md")):
+            sources += list((root / folder).glob(pattern))
+        for path in sources:
+            self.assertTrue(path.is_file())
+            self.assertTrue(package.should_copy(path.relative_to(ROOT), False), str(path))
+            self.assertIsNone(re.search(r"/(?:media|home\d?)/", path.read_text()))
+        for name in ("data/demo.ply", "data/capture.json", "outputs/summary.json", "scene.usd", "runtime/Unreal.so"):
+            self.assertFalse(package.should_copy(Path("applications/simulators") / name, False))
 
     def test_training_example_matches_download_guide(self):
         guide = (ROOT / "docs/TRAINING.md").read_text()

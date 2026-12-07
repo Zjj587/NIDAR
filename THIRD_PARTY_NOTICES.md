@@ -20,6 +20,13 @@ are not bundled. The source license does not replace their respective terms.
 See the module's [notice](applications/behavior_cloning/NOTICE) and
 [environment requirements](applications/behavior_cloning/docs/ENVIRONMENT.md).
 
+## Simulator Adapter Dependencies
+
+The [simulator adapters](applications/simulators/README.md) include team-owned
+export/projection code, not Isaac Sim, Unreal Engine, native sensor plugins or
+third-party scene assets. Their source license does not grant rights to those
+dependencies or to captured observations. See the [module notice](applications/simulators/NOTICE).
+
 ## Models And Data
 
 Model and calibration distribution terms are documented separately in the

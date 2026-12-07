@@ -1,0 +1,9 @@
+{
+  "description": "Team-retained simulator source references; portable adapters are not byte-identical historical launchers.",
+  "sources": [
+    {"file": "run_isaacsim_pipeline.py", "sha256": "8167ae8e82d1c2584d62a1e6d95017e4d81db348812f593693f6c518b39db9f0"},
+    {"file": "run_ue5_pipeline.py", "sha256": "b38d9bf0e9783d98e0c96f85acfff00fde73cf25be2192d4a966d775927bfa9a"},
+    {"file": "surround_projection_isaac.py", "sha256": "1212a6543a34e63ec527ead5baaee3863fe0d79077911b1d3a664da0340597a2"},
+    {"file": "surround_view_pointcloud.py", "sha256": "c88124d1d76e0c7b1ea14c189da5799bc0f649fc6412b27e35555ff4f9c26c8a"}
+  ]
+}

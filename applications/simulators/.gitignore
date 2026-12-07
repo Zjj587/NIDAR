@@ -1,0 +1,5 @@
+data/
+outputs/
+runtime/
+__pycache__/
+*.pyc

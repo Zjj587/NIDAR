@@ -1,0 +1,9 @@
+NIDAR simulator adapters are distributed under the parent repository's
+Apache-2.0 code license. They reorganize the team's retained projection and
+inference workflows. SOURCE_PROVENANCE.json identifies the source snapshots.
+
+The public STN/full-IRNet implementation and weight notices remain applicable.
+Isaac Sim, OpenUSD, Unreal Engine, scene assets, plugins and source observations
+are external dependencies, governed by their own terms. No simulator binary,
+proprietary project, hospital asset, sensor plugin, activation key or recorded
+demo data is included in this source preview.

@@ -43,6 +43,7 @@ visual comparisons.
 - [x] IRNet training: dense-label preparation, training/resume and visual diagnostics.
 - [x] Behavior Cloning (BC) research code: data preparation, BC-RNN training and evaluation.
 - [x] BC reproduction workflow: pinned simulator setup, downloadable policies and official data access.
+- [x] Simulator adapters: Isaac Sim export hook, UE5 conversion and shared inference code.
 - [ ] IRNet improvements: supervision masks, label precision/normalization and quality ablations.
 - [ ] Packaged UE5 and Isaac Sim demos.
 
@@ -165,6 +166,14 @@ quantile remapping. Download the [trained policies](https://huggingface.co/zhang
 and follow the [legacy simulator setup](applications/behavior_cloning/docs/SIMULATOR.md).
 Demonstrations are obtained from the official robomimic provider.
 
+## Simulator Adapters
+
+The [Isaac Sim and UE5 adapters](applications/simulators/README.md) prepare
+calibrated RGB/point-cloud exports and run the public models with explicit R
+and remap settings. Outputs include intensity point clouds, input/output
+comparisons and projection overlays. Native capture applications and packaged
+scene demos are not included in this source preview.
+
 ## Supported Workflows
 
 | Workflow | Available functionality |
@@ -176,6 +185,7 @@ Demonstrations are obtained from the official robomimic provider.
 | Interactive point-cloud viewing | Optional Open3D dependency |
 | IRNet training | Dense-target preparation, training/resume and per-epoch visual comparisons |
 | Behavior Cloning | [Training and rollout workflow](applications/behavior_cloning/README.md), policy downloads, simulator setup and videos/traces |
+| Simulator adapters | [Isaac Sim / UE5 source preview](applications/simulators/README.md): export preparation and shared inference |
 | STN training and packaged UE5/Isaac Sim demos | Not included |
 
 ## Limits
