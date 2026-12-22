@@ -35,6 +35,16 @@ visual comparisons.
 
 *nuScenes intensity comparison from the [project page](https://nidar-web.github.io/#nuscenes-comparisons).*
 
+**Try a two-frame reconstruction.** [Set up the model](#quick-start), then
+choose [Waymo](docs/DATA_ACCESS.md#waymo) or
+[nuScenes](docs/DATA_ACCESS.md#nuscenes) for the input. You need calibrated
+RGB and point clouds, not just a photograph.
+
+On a headless machine, use `--viewer none` and inspect
+[`nidar_intensity_preview.png` and `comparison.png`](docs/DEMO.md#expected-outputs)
+in a frame directory. The first shows the colored cloud; the second compares
+the range images.
+
 ## Release Progress
 
 - [x] Waymo: official-data download guide, conversion and end-to-end demo.
